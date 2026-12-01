@@ -5,3 +5,6 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 ~$*.xlsx
+
+# CSV copies that cleaning.ipynb downloads into the repo root
+/*.csv
