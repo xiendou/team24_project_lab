@@ -1,0 +1,9 @@
+pandas>=2.0
+requests
+openpyxl
+lxml
+statsmodels
+scikit-learn
+matplotlib
+nbconvert
+ipykernel

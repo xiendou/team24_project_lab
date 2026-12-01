@@ -1,0 +1,81 @@
+file,column,description
+cocoa_monthly.csv,month,First day of the month
+cocoa_monthly.csv,cocoa_usd_kg,"Cocoa price, nominal US$/kg (World Bank)"
+cocoa_monthly.csv,cocoa_real,Cocoa price in US$/kg of October 2026 (deflated by US CPI)
+cocoa_monthly.csv,brent_real,Brent crude price in US$/barrel of October 2026
+cocoa_monthly.csv,ppi_choc_real,US PPI chocolate products divided by US CPI (x100)
+cocoa_monthly.csv,cpi_candy_real,US CPI candy and chewing gum divided by US CPI (x100); from Dec 1997
+cocoa_monthly.csv,cocoa_ret,"Monthly change of cocoa_real, log x100 (about % change)"
+cocoa_monthly.csv,brent_ret,"Monthly change of brent_real, log x100"
+cocoa_monthly.csv,ppi_choc_ret,"Monthly change of ppi_choc_real, log x100"
+cocoa_monthly.csv,cpi_candy_ret,"Monthly change of cpi_candy_real, log x100"
+cocoa_monthly.csv,civ_precip_mm,Daloa (Cote d Ivoire): precip_mm (see weather_monthly.csv)
+cocoa_monthly.csv,gha_precip_mm,Kumasi (Ghana): precip_mm (see weather_monthly.csv)
+cocoa_monthly.csv,civ_precip_anom_mm,Daloa (Cote d Ivoire): precip_anom_mm (see weather_monthly.csv)
+cocoa_monthly.csv,gha_precip_anom_mm,Kumasi (Ghana): precip_anom_mm (see weather_monthly.csv)
+cocoa_monthly.csv,civ_temp_mean_c,Daloa (Cote d Ivoire): temp_mean_c (see weather_monthly.csv)
+cocoa_monthly.csv,gha_temp_mean_c,Kumasi (Ghana): temp_mean_c (see weather_monthly.csv)
+cocoa_monthly.csv,civ_temp_anom_c,Daloa (Cote d Ivoire): temp_anom_c (see weather_monthly.csv)
+cocoa_monthly.csv,gha_temp_anom_c,Kumasi (Ghana): temp_anom_c (see weather_monthly.csv)
+cocoa_monthly.csv,civ_dry_days,Daloa (Cote d Ivoire): dry_days (see weather_monthly.csv)
+cocoa_monthly.csv,gha_dry_days,Kumasi (Ghana): dry_days (see weather_monthly.csv)
+cocoa_monthly.csv,civ_heat_days,Daloa (Cote d Ivoire): heat_days (see weather_monthly.csv)
+cocoa_monthly.csv,gha_heat_days,Kumasi (Ghana): heat_days (see weather_monthly.csv)
+cocoa_monthly.csv,wa_precip_anom_mm,"Rain anomaly, mean of Daloa and Kumasi (mm vs 1991-2020 same month)"
+cocoa_monthly.csv,wa_temp_anom_c,"Temperature anomaly, mean of Daloa and Kumasi (deg C vs 1991-2020 same month)"
+cocoa_monthly.csv,oni,Oceanic Nino Index (deg C)
+cocoa_monthly.csv,roni,Relative Oceanic Nino Index (deg C)
+cocoa_monthly.csv,gistemp_anom_c,Global temperature anomaly vs 1951-1980 (deg C)
+cocoa_monthly.csv,el_nino,True if ONI >= 0.5
+cocoa_monthly.csv,mm_net_pct_oi,Funds' net position (long - short) as % of open interest; from Jun 2006
+cocoa_monthly.csv,prod_net_pct_oi,Producers' and merchants' net position as % of open interest; from Jun 2006
+cocoa_monthly.csv,d_mm_net_pct_oi,Monthly change of mm_net_pct_oi (percentage points)
+cocoa_monthly.csv,rain_l1_3,Total wa_precip_anom_mm over the months 1 to 3 before (mm)
+cocoa_monthly.csv,temp_l1_3,Mean wa_temp_anom_c over the months 1 to 3 before (deg C)
+cocoa_monthly.csv,rain_l4_6,Total wa_precip_anom_mm over the months 4 to 6 before (mm)
+cocoa_monthly.csv,temp_l4_6,Mean wa_temp_anom_c over the months 4 to 6 before (deg C)
+cocoa_monthly.csv,rain_l7_9,Total wa_precip_anom_mm over the months 7 to 9 before (mm)
+cocoa_monthly.csv,temp_l7_9,Mean wa_temp_anom_c over the months 7 to 9 before (deg C)
+cocoa_monthly.csv,rain_l10_12,Total wa_precip_anom_mm over the months 10 to 12 before (mm)
+cocoa_monthly.csv,temp_l10_12,Mean wa_temp_anom_c over the months 10 to 12 before (deg C)
+cocoa_monthly.csv,oni_l2_4,Mean ONI over the months 2 to 4 before
+cocoa_monthly.csv,roni_l2_4,Mean RONI over the months 2 to 4 before
+cocoa_monthly.csv,oni_l5_7,Mean ONI over the months 5 to 7 before
+cocoa_monthly.csv,roni_l5_7,Mean RONI over the months 5 to 7 before
+cocoa_monthly.csv,oni_l8_10,Mean ONI over the months 8 to 10 before
+cocoa_monthly.csv,roni_l8_10,Mean RONI over the months 8 to 10 before
+cocoa_monthly.csv,oni_l11_13,Mean ONI over the months 11 to 13 before
+cocoa_monthly.csv,roni_l11_13,Mean RONI over the months 11 to 13 before
+cocoa_monthly.csv,cocoa_ret_lag1,cocoa_ret 1 month(s) before
+cocoa_monthly.csv,cocoa_ret_lag2,cocoa_ret 2 month(s) before
+cocoa_monthly.csv,cocoa_ret_lag3,cocoa_ret 3 month(s) before
+cocoa_monthly.csv,cocoa_ret_12m,Sum of cocoa_ret over the 12 months before this month
+cocoa_monthly.csv,brent_ret_lag1,brent_ret one month before
+cocoa_monthly.csv,mm_net_pct_oi_lag1,mm_net_pct_oi one month before
+cocoa_monthly.csv,d_mm_net_pct_oi_lag1,d_mm_net_pct_oi one month before
+cocoa_monthly.csv,month_of_year,"Calendar month, 1-12"
+cocoa_annual.csv,season_start,Year the cocoa season starts (season S/S+1 = Oct S to Sep S+1)
+cocoa_annual.csv,season,"Cocoa season, e.g. 2023/24"
+cocoa_annual.csv,country,"civ = Cote d'Ivoire, gha = Ghana"
+cocoa_annual.csv,fao_year,FAO's year for this figure (civ: season start year; gha: season end year)
+cocoa_annual.csv,production_t,Cocoa bean production (tonnes)
+cocoa_annual.csv,area_harvested_ha,Area harvested (hectares)
+cocoa_annual.csv,yield_kg_ha,Yield (kg per hectare)
+cocoa_annual.csv,production_flag,"FAO flag: A official, I imputed, X external organization"
+cocoa_annual.csv,prod_growth_pct,"Change of production on the season before, log x100"
+cocoa_annual.csv,yield_growth_pct,"Change of yield on the season before, log x100"
+cocoa_annual.csv,area_growth_pct,"Change of area harvested on the season before, log x100"
+cocoa_annual.csv,precip_anom_mm,Total rain anomaly over Apr S to Mar S+1 at the country's point (mm)
+cocoa_annual.csv,temp_anom_c,Mean temperature anomaly over Apr S to Mar S+1 (deg C)
+cocoa_annual.csv,dry_days,Days with < 1 mm rain over Apr S to Mar S+1
+cocoa_annual.csv,heat_days,Days with max >= 35 deg C over Apr S to Mar S+1
+cocoa_annual.csv,oni,Mean ONI over Apr S to Mar S+1
+cocoa_annual.csv,roni,Mean RONI over Apr S to Mar S+1
+cocoa_annual.csv,gistemp_anom_c,Mean global temperature anomaly over Apr S to Mar S+1
+cocoa_annual.csv,precip_anom_mm_cal_same,Total rain anomaly over calendar year S (robustness)
+cocoa_annual.csv,temp_anom_c_cal_same,Mean temperature anomaly over calendar year S (robustness)
+cocoa_annual.csv,precip_anom_mm_cal_prev,Total rain anomaly over calendar year S-1 (robustness)
+cocoa_annual.csv,temp_anom_c_cal_prev,Mean temperature anomaly over calendar year S-1 (robustness)
+cocoa_annual.csv,growth_unreliable,True for Ghana FAO 2015-2017 (production copied forward in 2015-2016)
+cocoa_annual.csv,cocoa_real_avg,"Mean real cocoa price over the season Oct S to Sep S+1 (US$/kg, Oct 2026 $)"
+cocoa_annual.csv,cocoa_real_change_pct,"Change of cocoa_real_avg on the season before, log x100"
