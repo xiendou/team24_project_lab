@@ -229,6 +229,107 @@ Source: ERA5 / ERA5-Land reanalysis via the Open-Meteo archive API (CC BY 4.0).
 
 Charts are saved in `analysis/figures/` and result tables in `analysis/results/`. To re-run, open the notebooks in order (00 → 04); they read the data from this repo, or from GitHub when opened in Colab.
 
+### Methods and algorithms
+
+Every method used in the project, by stage. "Where" names the script or notebook that runs it.
+
+#### Data collection (`src/`)
+
+| Method | What it does | Where |
+|---|---|---|
+| REST API download with retry and back-off | Waits 65 s after an HTTP 429 (rate limit), up to 10 retries, 20 s between regions | `fetch_weather.py` (Open-Meteo) |
+| Chunked API requests | Asks for at most 10 years per call (the keyless API's limit) and joins the pieces | `fetch_price_indices.py` (BLS) |
+| Filtered query (Socrata SoQL) | Downloads only the cocoa contract (`$where` on contract code 073732) | `fetch_cot.py` (CFTC) |
+| Streaming filter of a bulk file | Reads a 545 MB zipped CSV in chunks and keeps only cocoa in two countries | `fetch_production.py` (FAOSTAT) |
+| HTML table and Excel parsing | Reads RONI from a web page and prices from the Pink Sheet workbook | `fetch_climate.py`, `load_prices.py` |
+| Temporal aggregation | Daily → monthly (mean, max, min, sum, day counts); weekly → monthly mean | weather, COT |
+| Degree days | Heating / cooling degree days, base 18.3 °C | `fetch_weather.py` |
+| Threshold day counts | Heat days (max ≥ 35 °C) and dry days (rain < 1 mm) per month | `fetch_weather.py` |
+| Climatological anomalies | Monthly value minus its 1991–2020 average for the same calendar month | `fetch_weather.py` |
+| ENSO season mapping | Each 3-month season (DJF, JFM, …) assigned to its centre month | `fetch_climate.py` |
+| Reshaping | Wide ↔ long tables, one shared `month` key | all scripts |
+
+#### Cleaning (`cleaning.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Type checks and date parsing | Text dates turned into real dates; column types checked |
+| Missing-value audit | Counts and locates gaps; real gaps kept empty (no imputation) |
+| Duplicate detection on keys | Exact duplicate rows, and duplicate keys (`month`, or `month` + `region`) |
+| Range and consistency checks | No negative prices or positions; positions ≤ open interest; yield = production ÷ area |
+| Copied-value detection | Year-on-year change of exactly 0 flags figures carried forward (Ghana 2015–2016) |
+| Data-quality flags | FAO's official / imputed / external flags kept for the analysis |
+| Incomplete-period removal | Drops a month whose data was not finished (November 2026 COT) |
+
+#### Feature engineering (`analysis/00_prepare.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Deflation | Every price ÷ US CPI, in October 2026 dollars (real prices) |
+| Log-linear interpolation | Fills the single missing CPI month (October 2025) halfway between its neighbours |
+| Log returns | 100 × (ln Pₜ − ln Pₜ₋₁), about the % change; used instead of price levels |
+| Regional averaging | West Africa series = mean of Daloa and Kumasi anomalies |
+| Lag blocks | Weather in four 3-month blocks (1–3 … 10–12 months back): sums for rain, means for temperature |
+| Look-ahead protection | ENSO blocks start 2 months back, because ONI is only known after the next month ends |
+| Momentum features | Last 1–3 monthly returns and the 12-month return |
+| Net positioning | Funds' (long − short) ÷ open interest, and its monthly change |
+| Crop-season alignment | FAO years mapped to cocoa seasons per country (checked against ICCO); weather window April → March |
+| Growth rates | Log change of production, yield and area harvested |
+
+#### Description (`analysis/01_describe.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Summary statistics | Mean, range, peaks of the real price and production |
+| Rolling windows | 12-month rolling totals and means to show the weather through the monthly noise |
+| Index to a base period | All series = 100 in December 1997, on a log scale, to compare % moves |
+| Pearson correlation matrix | Pairwise correlations across country-seasons |
+| Event shading | El Niño months (ONI ≥ 0.5) shaded on time-series charts |
+
+#### Explain: statistical inference (`analysis/02_explain.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Ordinary least squares (OLS) | Linear regression of a change on its drivers |
+| Fixed effect (country dummy) | Lets the two countries grow at different average rates |
+| Distributed-lag model | Drivers enter with delays: lag blocks over 12 months, or single lags 0–12 and 0–24 |
+| Autoregressive terms | The price's own last 3 changes as controls |
+| HC1 robust standard errors | Valid inference with uneven error variance (annual models) |
+| Newey–West (HAC) standard errors | Valid inference with errors correlated over time (monthly models; 6 or 12 lags) |
+| 95% confidence intervals, p-values | Size and certainty of each effect |
+| Wald / F joint test → Granger causality | Do all weather lags together add information beyond past prices? |
+| Linear combinations of coefficients | Cumulative effects and pass-through curves, each with its own confidence interval |
+| Group comparison | El Niño vs other seasons |
+| Robustness checks | Other samples (with fund positions from 2006; before 2023), RONI instead of ONI, other weather windows, without 2023/24 |
+
+#### Predict: machine learning (`analysis/03_predict.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Gradient boosting (scikit-learn `GradientBoostingRegressor`) | Many small decision trees, each fitted to the previous ones' errors |
+| Huber loss | Squared error for small errors, absolute for large ones, so extreme months pull less |
+| Stochastic subsampling and regularisation | Each tree sees 70% of months; depth 2, learning rate 0.03, 200 trees, ≥ 15 months per leaf |
+| Seed ensemble | Each forecast = average of 5 models with different random seeds |
+| Fixed hyperparameters | Settings chosen before seeing results; no tuning on test years |
+| Walk-forward (expanding-window) cross-validation | Train on years before N, test on year N, for N = 2005 … 2026; never shuffled |
+| Purge gap | 5 months dropped before each test year for the 6-month target, so targets don't overlap |
+| Baseline model | Always predict the training-period average change |
+| Error metrics | MAE, RMSE, % improvement over baseline, direction accuracy |
+| Diebold–Mariano test | Are two models' forecast errors significantly different? (absolute-error loss, HAC) |
+| Grouped permutation importance | Shuffle one group of features and measure how much the error grows (20 repeats per year) |
+
+#### Case study (`analysis/04_case_study.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Event timeline | One shock followed month by month across weather, ENSO, price, funds and chocolate |
+| Model-implied attribution | Sum of coefficient × driver over the episode, compared with the actual change |
+| Predicted vs actual | Harvest → price prediction, out-of-sample forecasts and pass-through-implied chocolate prices against what happened |
+
+#### Tools
+
+Python 3.9 · pandas · NumPy · statsmodels · scikit-learn · matplotlib · requests · openpyxl · lxml · Jupyter / nbconvert · Google Colab. The full package list is in `requirements.txt`.
+
 ### Main results
 
 1. **Harvests drive the price.** When Côte d'Ivoire and Ghana together harvest 10% less, the real cocoa price that season is about **13% higher** (95% CI +4% to +21%, p = 0.004). This also holds without the 2023/24 crisis.
