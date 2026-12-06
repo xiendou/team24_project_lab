@@ -1,0 +1,4 @@
+test,n,F,p_value,result
+"Harvest change, season S on weather of season S+2",26,0.4002450716203758,0.7541858673185089,pass (no effect of future weather)
+"Real price change, season S on weather of season S+2",26,0.9114765262134975,0.45150745922669355,pass (no effect of future weather)
+Monthly price change on rain and temperature of the next 12 months,417,1.7692360835363707,0.08149934120859542,pass (no effect of future weather)

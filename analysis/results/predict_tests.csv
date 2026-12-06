@@ -1,0 +1,12 @@
+sample,comparison,MAE difference,p_value
+All test months 2005-2026,GB with weather vs GB without weather,0.08327467302991673,0.40903395542766574
+All test months 2005-2026,GB with weather vs baseline,0.17146614619579445,0.03193445195916214
+All test months 2005-2026,GB without weather vs baseline,0.08819147316587775,0.390325817876207
+Without 2023-2025,GB with weather vs GB without weather,0.011162002916871657,0.9124781148172222
+Without 2023-2025,GB with weather vs baseline,0.14553882045259608,0.08398154453234971
+Without 2023-2025,GB without weather vs baseline,0.13437681753572445,0.16720063844787714
+"With fund positions, 2012-2026",GB with weather vs GB without weather,0.33797252145613355,0.009362535125390474
+"With fund positions, 2012-2026",GB with weather vs baseline,0.42040856991680564,0.0009684294576824044
+"6-month horizon, 2005-2026",GB with weather vs GB without weather,-0.0928891684146486,0.9144601969219766
+"6-month horizon, 2005-2026",GB with weather vs baseline,0.9228253566933236,0.23064365579520507
+"6-month horizon, 2005-2026",GB without weather vs baseline,1.0157145251079722,0.00548600225679703
