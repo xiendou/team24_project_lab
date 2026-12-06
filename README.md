@@ -40,6 +40,8 @@ Eight public datasets, all free.
 | 7 | **Commitments of Traders (COT), Disaggregated, futures only**: ICE cocoa | US Commodity Futures Trading Commission (CFTC) | Open interest and long/short positions of managed money (funds), producers/merchants and swap dealers in cocoa futures | Weekly (Tuesday positions) | CFTC Public Reporting API, dataset `72hh-3qpy`, contract code `073732` | US public domain | `data/raw/positions/cot_cocoa_disaggregated_weekly.csv` |
 | 8 | **FAOSTAT Crops and livestock products (QCL)**: cocoa beans | UN Food and Agriculture Organization (FAO) | Production (t), area harvested (ha) and yield (kg/ha) of cocoa beans in Côte d'Ivoire and Ghana | Annual | FAOSTAT bulk download (the API needs a login) | CC BY 4.0 | `data/raw/production/faostat_cocoa_civ_ghana.csv` |
 
+also added fx rates (BRL, EUR, INR per USD, from FRED) in `data/raw/fx/` and `data/pre_processed/fx_monthly.csv` – Kayra
+
 **How each maps to the research question:**
 - **(1)** gives the outcome variables: prices of weather-exposed crops and of natural gas, a heating/cooling-demand commodity. Brent crude is the control for general energy and macro moves.
 - **(2)** gives local weather shocks in the main producing regions (crops) or demand centres (gas).
