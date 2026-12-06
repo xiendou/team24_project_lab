@@ -17,6 +17,7 @@ To add a decision, copy the template at the bottom and give it the next number. 
 | D-09 | Extra data for the cocoa chain | Accepted | 2026-11-24 |
 | D-10 | Analysis design: explain and predict | Accepted | 2026-12-01 |
 | D-11 | Analysis data choices | Accepted | 2026-12-01 |
+| D-12 | Causal inference: weather as a natural experiment | Accepted | 2026-12-06 |
 
 ---
 
@@ -111,6 +112,17 @@ To add a decision, copy the template at the bottom and give it the next number. 
   - **Gradient boosting settings fixed before seeing any result** (depth 2, learning rate 0.03, 200 trees, ≥ 15 months per leaf, 70% subsampling, Huber loss, 5 seeds). No tuning, so the test years stay unseen.
 - **Why:** Each choice avoids a specific error: inflation or long trends making unrelated series look linked, matching a harvest with the wrong year's weather, using information not yet available at forecast time, or overfitting a small sample.
 - **Alternatives considered:** Production-weighted weather (more work, little gain with two correlated points). Tuning the model on the test years (would overstate accuracy).
+
+## D-12. Causal inference: weather as a natural experiment
+
+- **Decision:** Add a causal-inference stage (`analysis/05_causal.ipynb`) that treats weather in the cocoa belt as exogenous:
+  - **reduced form:** harvest and price regressed directly on season weather;
+  - **placebo tests:** future weather must show no effect;
+  - **instrumental variables** for the harvest → price effect: heat days and rain as instruments (ONI only as a check, since El Niño also changes other producers' weather), estimated by 2SLS and LIML, with the first-stage F and the weak-instrument-robust Anderson–Rubin test reported;
+  - **local projections** for the price response to El Niño and heat shocks.
+- **Why:** The earlier regressions show associations. Weather is not caused by prices, harvests or anything in the economy, so it removes reverse causality and confounding through the weather. Reporting the first-stage F and Anderson–Rubin test keeps us honest when the instruments are weak.
+- **Result:** Extreme heat causally lowers the harvest. The harvest → price effect is consistent with causality (2SLS ≈ +15.5% per 10% smaller harvest) but not statistically confirmed, because the instruments are weak (F ≈ 7, AR p = 0.22). No clear causal price response to El Niño or heat shocks.
+- **Alternatives considered:** Difference-in-differences or synthetic control (no untreated comparison market). Vector autoregressions (more assumptions, same data limits). Claiming causality from OLS alone (would overstate the evidence).
 
 ## Template
 

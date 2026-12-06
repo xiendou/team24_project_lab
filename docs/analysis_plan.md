@@ -41,6 +41,8 @@ cleaned data
      │
      ├──▶ 2. Explain ──┐
      └──▶ 3. Predict ──┴──▶ 4. Case study 2023–24 ──▶ 5. Conclusions
+                                      │
+                                      └──▶ 6. Causal inference (added later)
 ```
 
 One notebook per section:
@@ -51,7 +53,8 @@ analysis/
 ├── 01_describe.ipynb
 ├── 02_explain.ipynb
 ├── 03_predict.ipynb
-└── 04_case_study.ipynb
+├── 04_case_study.ipynb
+└── 05_causal.ipynb
 ```
 
 Every section loads the tables written by `00_prepare`, so all results use exactly the same data.
@@ -133,6 +136,19 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
   - Correlation is not causation.
   - Testing many lags produces some false positives.
 
+## 6. Causal inference (added after sections 0–5)
+
+**Goal:** say which associations from sections 2–4 are causal effects, and how strongly. Weather in the cocoa belt is not caused by prices or harvests, so it works as a natural experiment.
+
+| Method | Question | Key assumption |
+|---|---|---|
+| Reduced form | Causal effect of season weather on the harvest and on the price | Weather is exogenous |
+| Placebo tests | Future weather (season S+2; next 12 months) must not explain today's harvest or price | Same |
+| Instrumental variables: 2SLS, LIML, Anderson–Rubin | Causal effect of the harvest on the price, using only weather-driven harvest changes (heat and rain as instruments) | Weather affects the price only through the harvest; first-stage F > 10 |
+| Local projections | Month-by-month price response (0–24 months) to an El Niño or heat shock | ENSO and local heat are exogenous |
+
+**Output:** `analysis/05_causal.ipynb`, figures `05_*.png`, tables `analysis/results/causal_*.csv`, and a table of what is causal, likely or only an association.
+
 ---
 
 ## Order of work
@@ -142,6 +158,7 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
 3. 1. Describe, 2. Explain, 3. Predict
 4. 4. Case study: uses the results of 2 and 3
 5. 5. Conclusions
+6. 6. Causal inference: uses the tables from 0 and the results of 2
 
 ## How we work
 
@@ -157,4 +174,4 @@ Made during the analysis, each for a reason that appeared in the data. All are r
 - **Seasons instead of FAO years.** FAO's "year" means a different season for Côte d'Ivoire and Ghana, so the annual table is keyed by season (`2023/24`).
 - **Extra check in section 2: harvest → price.** The monthly weather → price regression found nothing, so the middle of the chain was also tested on the annual table. It gave the clearest result.
 - **Extra check in section 3: a 6-month horizon,** because weather works through the season's harvest, which a one-month forecast might miss. Fund positions get their own shorter comparison (from 2006).
-
+- **Added section 6: causal inference** (December 2026), to address "correlation is not causation" directly: reduced form, placebo tests, instrumental variables and local projections. Recorded as D-12.

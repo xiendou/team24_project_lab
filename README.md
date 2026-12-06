@@ -226,8 +226,9 @@ Source: ERA5 / ERA5-Land reanalysis via the Open-Meteo archive API (CC BY 4.0).
 | [`02_explain`](analysis/02_explain.ipynb) | Regressions with time lags at each link of the chain, Granger tests, pass-through to chocolate prices. |
 | [`03_predict`](analysis/03_predict.ipynb) | Gradient boosting with and without weather, tested with time-series cross-validation against a baseline. |
 | [`04_case_study`](analysis/04_case_study.ipynb) | The 2023/24 cocoa crisis month by month, and how much of it the models explain. Ends with the conclusions. |
+| [`05_causal`](analysis/05_causal.ipynb) | Causal inference: reduced form, placebo tests, instrumental variables (2SLS, LIML, Anderson–Rubin) and local projections. |
 
-Charts are saved in `analysis/figures/` and result tables in `analysis/results/`. To re-run, open the notebooks in order (00 → 04); they read the data from this repo, or from GitHub when opened in Colab.
+Charts are saved in `analysis/figures/` and result tables in `analysis/results/`. To re-run, open the notebooks in order (00 → 05); they read the data from this repo, or from GitHub when opened in Colab.
 
 ### Methods and algorithms
 
@@ -326,9 +327,22 @@ Every method used in the project, by stage. "Where" names the script or notebook
 | Model-implied attribution | Sum of coefficient × driver over the episode, compared with the actual change |
 | Predicted vs actual | Harvest → price prediction, out-of-sample forecasts and pass-through-implied chocolate prices against what happened |
 
+#### Causal inference (`analysis/05_causal.ipynb`)
+
+| Method | What it does |
+|---|---|
+| Natural experiment (exogenous weather) | Weather is not caused by prices or harvests, so its effects can be read as causal |
+| Reduced-form regression | Harvest and price regressed directly on season weather: the causal effect of the weather itself |
+| Placebo (falsification) tests | Future weather must not "explain" today's harvest or price; joint F / Wald tests |
+| Instrumental variables, two-stage least squares (2SLS) | Uses only the harvest changes caused by heat and rain to estimate the harvest → price effect |
+| First-stage F statistic | Checks instrument strength (rule of thumb: F > 10) |
+| LIML (limited-information maximum likelihood) | IV estimator less biased than 2SLS when instruments are weak |
+| Anderson–Rubin test and confidence set | Test of the IV effect that stays valid however weak the instruments are |
+| Local projections (Jordà) | Month-by-month price response (impulse response, 0–24 months) to an El Niño or heat shock, with Newey–West errors |
+
 #### Tools
 
-Python 3.9 · pandas · NumPy · statsmodels · scikit-learn · matplotlib · requests · openpyxl · lxml · Jupyter / nbconvert · Google Colab. The full package list is in `requirements.txt`.
+Python 3.9 · pandas · NumPy · statsmodels · linearmodels · scikit-learn · matplotlib · requests · openpyxl · lxml · Jupyter / nbconvert · Google Colab. The full package list is in `requirements.txt`.
 
 ### Main results
 
@@ -338,6 +352,7 @@ Python 3.9 · pandas · NumPy · statsmodels · scikit-learn · matplotlib · re
 4. **Weather does not predict monthly price moves.** Granger tests find no extra information (all p ≥ 0.19), and gradient boosting never beats a simple baseline, with or without weather, at 1- or 6-month horizons.
 5. **Only a small part of a cocoa shock reaches chocolate, slowly.** A 10% real cocoa rise lifts real chocolate makers' prices (PPI) by about **0.9%** and shop candy prices (CPI) by about **0.7%** after two years, with nothing in the first ~9 months.
 6. **2023/24 was a chain of extremes:** a very wet rainy season, a strong El Niño (ONI 2.0), then a dry, hot harvest season. The harvest fell ~25% and the real price nearly tripled. The harvest explains about half of that rise; our monthly weather measures explain very little of it. Funds were *cutting* their bets on higher prices during the steepest rise.
+7. **What is causal.** Because weather is exogenous, **extreme heat causally lowers the harvest** (−3.3% of combined production per 10 extra hot days, p = 0.023), and placebo tests with future weather all pass. Instrumental variables put the **harvest → price** effect at about +15.5% per 10% smaller harvest, the same direction and size as the association, but the instruments are weak (first-stage F ≈ 7, Anderson–Rubin p = 0.22), so that effect is *likely but not proven*. El Niño and heat shocks show no statistically clear price response (local projections).
 
 ![Smaller harvests, higher prices](analysis/figures/02_harvest_price.png)
 
@@ -351,6 +366,8 @@ Python 3.9 · pandas · NumPy · statsmodels · scikit-learn · matplotlib · re
 - **Recent ENSO values are provisional.** NOAA revises the latest values for up to two months. In the current build, the CPC RONI table stops at AMJ 2026 (May), so `roni` is NaN for June to October 2026. `oni` stops at ASO (September), so October 2026 is NaN.
 - **Seasonality matters.** Weather in the growing season matters far more than in the off-season, so the analysis should account for crop calendars.
 - **Natural gas depends on more than weather.** Prices also respond to storage levels, LNG exports and the 2022 Europe shock. Consider controls or a dummy for 2022.
+- **Causality is shown only in part.** Weather effects are causal (weather is exogenous), but the harvest → price effect rests on weak instruments (30 seasons, first-stage F ≈ 7), and the cocoa → chocolate pass-through is an association. See `analysis/05_causal.ipynb`.
+- **Chocolate prices are US only.** The pass-through results describe US makers' and shop prices; Europe, the largest cocoa-processing market, may differ.
 
 ## Sources
 
