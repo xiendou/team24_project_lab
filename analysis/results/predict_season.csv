@@ -1,0 +1,25 @@
+setup,model,test_seasons,n_test,MAE,better_than_baseline_pct,p_vs_baseline
+Forecast on 1 October (Apr–Sep weather),Baseline (predict the average),2001/02–2023/24,20,16.34540161045524,0.0,
+Forecast on 1 October (Apr–Sep weather),Weather: heat + rain + ONI,2001/02–2023/24,20,19.245643464557553,-17.743472587710475,0.11625484073465038
+Forecast on 1 October (Apr–Sep weather),Weather: heat only,2001/02–2023/24,20,16.517038588038243,-1.0500627740661628,0.8428200082371399
+Forecast on 1 October (Apr–Sep weather),Weather: rain only,2001/02–2023/24,20,18.494139902127138,-13.145827449705916,0.14517742963855668
+Forecast on 1 October (Apr–Sep weather),Weather: ONI only,2001/02–2023/24,20,16.603152357701553,-1.576900668390091,0.6109495872267696
+Forecast on 1 October (Apr–Sep weather),Reference: harvest known,2001/02–2023/24,20,15.618857495170039,4.444945022461077,0.7302261909086796
+"Whole-season weather, as if known in advance",Baseline (predict the average),2001/02–2023/24,20,16.34540161045524,0.0,
+"Whole-season weather, as if known in advance",Weather: heat + rain + ONI,2001/02–2023/24,20,19.043651319231277,-16.507699064733394,0.1752126463622837
+"Whole-season weather, as if known in advance",Weather: heat only,2001/02–2023/24,20,16.71844705907734,-2.282265419428331,0.6192552354766857
+"Whole-season weather, as if known in advance",Weather: rain only,2001/02–2023/24,20,18.67367538732095,-14.244212729385875,0.18276064136096254
+"Whole-season weather, as if known in advance",Weather: ONI only,2001/02–2023/24,20,15.874022155162113,2.8838658512472026,0.6855631294780282
+"Whole-season weather, as if known in advance",Reference: harvest known,2001/02–2023/24,20,15.618857495170039,4.444945022461077,0.7302261909086796
+"Whole-season weather, without 2023/24",Baseline (predict the average),2001/02–2022/23,19,13.400959523050428,0.0,
+"Whole-season weather, without 2023/24",Weather: heat + rain + ONI,2001/02–2022/23,19,16.560311980822547,-23.575568990696883,0.12435259892407241
+"Whole-season weather, without 2023/24",Weather: heat only,2001/02–2022/23,19,14.043202362007177,-4.792513833446432,0.3860459753374774
+"Whole-season weather, without 2023/24",Weather: rain only,2001/02–2022/23,19,15.563959193026287,-16.140632812563705,0.23700649014297762
+"Whole-season weather, without 2023/24",Weather: ONI only,2001/02–2022/23,19,13.376558438977277,0.18208460395078285,0.9826902466219452
+"Whole-season weather, without 2023/24",Reference: harvest known,2001/02–2022/23,19,13.840738025598782,-3.281694133855928,0.8087944396772374
+"Whole-season weather, first forecast after 15 seasons",Baseline (predict the average),2006/07–2023/24,15,15.629282446559348,0.0,
+"Whole-season weather, first forecast after 15 seasons",Weather: heat + rain + ONI,2006/07–2023/24,15,17.937294081992928,-14.767227115673954,0.32121355945873936
+"Whole-season weather, first forecast after 15 seasons",Weather: heat only,2006/07–2023/24,15,16.08138273070402,-2.892649011178361,0.656363882495234
+"Whole-season weather, first forecast after 15 seasons",Weather: rain only,2006/07–2023/24,15,18.139599353775996,-16.061626090641635,0.2620178553154791
+"Whole-season weather, first forecast after 15 seasons",Weather: ONI only,2006/07–2023/24,15,15.209586216282663,2.6853198904795317,0.7744873845557183
+"Whole-season weather, first forecast after 15 seasons",Reference: harvest known,2006/07–2023/24,15,13.579720609737583,13.113601624577187,0.43399928603264615
