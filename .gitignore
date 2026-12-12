@@ -8,3 +8,6 @@ venv/
 
 # CSV copies that cleaning.ipynb downloads into the repo root
 /*.csv
+
+# Local drafts and working files (old decks, unused charts, the submission form); not part of the project
+/_drafts/
