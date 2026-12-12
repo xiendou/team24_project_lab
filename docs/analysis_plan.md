@@ -2,7 +2,7 @@
 
 How Team 24 will answer the research question once the data is cleaned. The data itself is described in the [README](../README.md), and the choices behind it are in the [decision log](decision_doc.md).
 
-**Status:** done (1 December 2026). Results are in the notebooks in `analysis/` and summarised in the [README](../README.md#3-analysis). Changes made along the way are listed at the end.
+**Status:** done (1 December 2026; sections 5–8 added by 12 December 2026). Results are in the notebooks in `analysis/` and summarised in the [README](../README.md#3-analysis). Changes made along the way are listed at the end.
 
 **Research question:** How do weather and climate in Côte d'Ivoire and Ghana affect the price of cocoa, and how much of that reaches chocolate prices?
 
@@ -40,12 +40,13 @@ cleaned data
 0. Prepare ──▶ 1. Describe
      │
      ├──▶ 2. Explain ──┐
-     └──▶ 3. Predict ──┴──▶ 4. Case study 2023–24 ──▶ 5. Conclusions
-                                      │
-                                      └──▶ 6. Causal inference (added later)
+     ├──▶ 3. Predict ──┴──▶ 4. Case study 2023–24 ──▶ Conclusions
+     │
+     └──▶ added later:  5. Causal inference      6. Dollar check
+                        7. Season forecast       8. Extreme-weather seasons
 ```
 
-One notebook per section:
+One notebook per section; the conclusions are written up in the [README](../README.md#main-results) and the presentation:
 
 ```
 analysis/
@@ -54,10 +55,13 @@ analysis/
 ├── 02_explain.ipynb
 ├── 03_predict.ipynb
 ├── 04_case_study.ipynb
-└── 05_causal.ipynb
+├── 05_causal.ipynb
+├── 06_fx_check.ipynb
+├── 07_season_forecast.ipynb
+└── 08_event_seasons.ipynb
 ```
 
-Every section loads the tables written by `00_prepare`, so all results use exactly the same data.
+Every section loads the tables written by `00_prepare`, so all results use exactly the same data. Section 6 also reads the exchange rates from `data/pre_processed/fx_monthly.csv`.
 
 ---
 
@@ -126,17 +130,7 @@ Every section loads the tables written by `00_prepare`, so all results use exact
 
 Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop disease, ageing trees, speculation).
 
-## 5. Conclusions
-
-- The answer to the research question, with numbers from section 2.
-- Whether section 3 supports it.
-- Limitations:
-  - One weather point stands in for each country.
-  - Small samples: 35 years of harvests, and COT only from 2006.
-  - Correlation is not causation.
-  - Testing many lags produces some false positives.
-
-## 6. Causal inference (added after sections 0–5)
+## 5. Causal inference (added after sections 0–4)
 
 **Goal:** say which associations from sections 2–4 are causal effects, and how strongly. Weather in the cocoa belt is not caused by prices or harvests, so it works as a natural experiment.
 
@@ -149,6 +143,44 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
 
 **Output:** `analysis/05_causal.ipynb`, figures `05_*.png`, tables `analysis/results/causal_*.csv`, and a table of what is causal, likely or only an association.
 
+## 6. Dollar check (added later)
+
+**Goal:** check that the harvest → price link from section 2 is not a currency effect. Cocoa is priced in US dollars, and Côte d'Ivoire's CFA franc is pegged to the euro.
+
+- Add the season-average change in euros per dollar (dataset 9) to the harvest → price regression. Seasons 1999/00 to 2023/24, because the euro starts in 1999.
+
+**Output:** `analysis/06_fx_check.ipynb`. Recorded as D-13.
+
+## 7. Season forecast (added later)
+
+**Goal:** section 3 at the horizon where weather should matter most: does weather help forecast the change in a **season's** average real cocoa price?
+
+- Weather known on 1 October, and the whole season's weather as if known in advance.
+- Baseline (average of past changes) vs a heat + rain + ONI regression, with "harvest known" as a reference. Walk-forward from 10 training seasons; Diebold–Mariano test.
+
+**Output:** `analysis/07_season_forecast.ipynb`, figure `07_season_forecast.png`, table `analysis/results/predict_season.csv`. Recorded as D-14.
+
+## 8. Extreme-weather seasons (added later)
+
+**Goal:** Link 1 in the raw data, without a fitted line: how did the harvest change in seasons with extreme heat, a dry season or El Niño, compared with a typical season?
+
+- Production with the season before = 100; t-tests against the average and against other seasons; a regression with controls (country, trend, last season's change).
+- The 2026/27 El Niño shown separately, with a harvest and price scenario (its harvest is not published yet).
+
+**Output:** `analysis/08_event_seasons.ipynb`, figures `08_*.png`, tables `analysis/results/event_seasons*.csv` and `el_nino_2026_scenario.csv`. Recorded as D-15.
+
+## Conclusions
+
+- The answer to the research question, with numbers from section 2.
+- Whether section 3 supports it.
+- Limitations:
+  - One weather point stands in for each country.
+  - Small samples: 35 years of harvests, and COT only from 2006.
+  - Correlation is not causation.
+  - Testing many lags produces some false positives.
+
+Written up in the [README](../README.md#main-results) and the presentation.
+
 ---
 
 ## Order of work
@@ -157,8 +189,9 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
 2. 0. Prepare: everything else needs it
 3. 1. Describe, 2. Explain, 3. Predict
 4. 4. Case study: uses the results of 2 and 3
-5. 5. Conclusions
-6. 6. Causal inference: uses the tables from 0 and the results of 2
+5. Conclusions (first version)
+6. Added later: 5. Causal inference, 6. Dollar check and 8. Extreme-weather seasons build on 2; 7. Season forecast builds on 3
+7. Conclusions updated with sections 5–8
 
 ## How we work
 
@@ -167,11 +200,15 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
 
 ## Changes from the original plan
 
-Made during the analysis, each for a reason that appeared in the data. All are recorded in the decision log (D-11).
+Made during the analysis, each for a reason that appeared in the data. All are recorded in the decision log (D-11 to D-16).
 
 - **Lag blocks instead of single lags.** Weather and ENSO enter as four 3-month blocks covering the past year, not 12 single lags, to keep the number of features small.
 - **ENSO lags start at 2 months,** because ONI is only known after the following month.
 - **Seasons instead of FAO years.** FAO's "year" means a different season for Côte d'Ivoire and Ghana, so the annual table is keyed by season (`2023/24`).
 - **Extra check in section 2: harvest → price.** The monthly weather → price regression found nothing, so the middle of the chain was also tested on the annual table. It gave the clearest result.
 - **Extra check in section 3: a 6-month horizon,** because weather works through the season's harvest, which a one-month forecast might miss. Fund positions get their own shorter comparison (from 2006).
-- **Added section 6: causal inference** (December 2026), to address "correlation is not causation" directly: reduced form, placebo tests, instrumental variables and local projections. Recorded as D-12.
+- **Added section 5: causal inference** (December 2026), to address "correlation is not causation" directly: reduced form, placebo tests, instrumental variables and local projections. Recorded as D-12.
+- **Added section 6: dollar check,** with a ninth dataset (Federal Reserve exchange rates), because cocoa is priced in dollars. Recorded as D-13.
+- **Added section 7: season forecast,** because weather works through the season's harvest, which monthly forecasts might miss. Recorded as D-14.
+- **Added section 8: extreme-weather seasons,** because the straight-line regressions found little for rain while dry seasons were clearly worse. Recorded as D-15.
+- **El Niño data updated to October 2026** (12 December 2026), adding the record 2.73. Recorded as D-16.

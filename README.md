@@ -250,6 +250,8 @@ Source: ERA5 / ERA5-Land reanalysis via the Open-Meteo archive API (CC BY 4.0).
 | `cot_cocoa_monthly.csv` | Dropped November 2026 (an unfinished month). Checked that no position is negative or larger than open interest. |
 | `cocoa_production_annual.csv` | Checked that yield = production / area. Found Ghana's 2014–2016 figures repeated to the tonne (copied forward by FAO); kept, but flagged for the analysis. |
 
+The exchange rates (dataset 9) were added after cleaning, for the dollar check. They have no cleaned copy: [`06_fx_check`](analysis/06_fx_check.ipynb) reads `data/pre_processed/fx_monthly.csv` directly.
+
 ## 3. Analysis
 
 **Question:** how do weather and climate in Côte d'Ivoire and Ghana affect the price of cocoa, and how much of that reaches chocolate prices? The [analysis plan](docs/analysis_plan.md) explains the design; the notebooks in `analysis/` carry it out, each with its reasoning and results.
@@ -280,6 +282,7 @@ Every method used in the project, by stage. "Where" names the script or notebook
 | Chunked API requests | Asks for at most 10 years per call (the keyless API's limit) and joins the pieces | `fetch_price_indices.py` (BLS) |
 | Filtered query (Socrata SoQL) | Downloads only the cocoa contract (`$where` on contract code 073732) | `fetch_cot.py` (CFTC) |
 | Streaming filter of a bulk file | Reads a 545 MB zipped CSV in chunks and keeps only cocoa in two countries | `fetch_production.py` (FAOSTAT) |
+| Filter and pivot of a long table | Keeps the real, euro and rupee from a long table of 34 countries' rates, one column each | `fetch_fx.py` (Federal Reserve) |
 | HTML table and Excel parsing | Reads RONI from a web page and prices from the Pink Sheet workbook | `fetch_climate.py`, `load_prices.py` |
 | Temporal aggregation | Daily → monthly (mean, max, min, sum, day counts); weekly → monthly mean | weather, COT |
 | Degree days | Heating / cooling degree days, base 18.3 °C | `fetch_weather.py` |
