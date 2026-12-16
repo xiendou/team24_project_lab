@@ -165,9 +165,10 @@ Check how much of this sections 2 and 3 explain, and what they miss (e.g. crop d
 **Goal:** Link 1 in the raw data, without a fitted line: how did the harvest change in seasons with extreme heat, a dry season or El Niño, compared with a typical season?
 
 - Production with the season before = 100; t-tests against the average and against other seasons; a regression with controls (country, trend, last season's change).
+- Whether El Niño brings the heat and dryness that follow it (correlations with a lag of a few months).
 - The 2026/27 El Niño shown separately, with a harvest and price scenario (its harvest is not published yet).
 
-**Output:** `analysis/08_event_seasons.ipynb`, figures `08_*.png`, tables `analysis/results/event_seasons*.csv` and `el_nino_2026_scenario.csv`. Recorded as D-15.
+**Output:** `analysis/08_event_seasons.ipynb`, figures `08_*.png`, tables `analysis/results/event_seasons*.csv`, `el_nino_weather.csv` and `el_nino_2026_scenario.csv`. Recorded as D-15.
 
 ## Conclusions
 
