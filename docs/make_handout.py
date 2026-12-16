@@ -117,9 +117,9 @@ def build():
         ["Link", "Question", "Data and method", "Result"],
         ["1 · Weather → harvest", "Does unusual weather in the growing season change the harvest?",
          "Season change in production and yield (FAOSTAT, 65 country-seasons) on Apr–Mar rain, temperature, heat days ≥ 35 °C "
-         "and ONI. OLS with HC1 errors; reduced form. Seasons with extreme heat, a dry season or El Niño against the season before.",
+         "and ONI. OLS with HC1 errors; reduced form. Seasons with extreme heat, a dry season or El Niño against a typical season.",
          "<b>Extremes matter, averages don’t:</b> +10 days ≥ 35 °C → yield −3.7% (p = 0.008), combined harvest −3.3% "
-         "(p = 0.023, <b>causal</b>). Against the season before: extreme heat −4%, dry season −7%, El Niño +4% (all seasons +3%). "
+         "(p = 0.023, <b>causal</b>). Against a typical season: extreme heat −7%, dry season −10%, El Niño +1%. "
          "El Niño alone: no clear effect."],
         ["2 · Harvest &amp; weather → cocoa price", "Do smaller harvests, or the weather itself, move the world price? Can weather forecast it?",
          "(a) Season price change on combined harvest change (30 seasons), OLS and IV/2SLS; with the dollar–euro rate. "
@@ -187,7 +187,7 @@ def build():
     s.append(Spacer(1, 6))
     s.append(P("<b>Tools:</b> Python 3.9 · pandas · statsmodels · linearmodels · scikit-learn · matplotlib · Jupyter/Colab. <b>Limits:</b> one "
                "weather point per country; ~30 seasons; FAO figures partly unofficial; weak instruments; US chocolate prices only. "
-               "<b>Repo:</b> github.com/xiendou/team24_project_lab (data, notebooks, decision log, slides in docs/presentation).", foot))
+               "<b>Repo:</b> github.com/xiendou/team24_project_lab (data, notebooks, decision log, chart scripts for the talk in docs/presentation).", foot))
 
     def top_bar(canvas, _doc):
         canvas.saveState()

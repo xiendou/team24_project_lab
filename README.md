@@ -13,7 +13,7 @@ Team 24 data science project on **how weather and climate change affect commodit
 - Little reaches chocolate, slowly: two years after a 10% rise in cocoa, US chocolate prices are up only about **0.7–0.9%**.
 - **2026 brings a record El Niño** (index 2.73 in October). If early 2027 is as hot as past strong El Niños, our models put the harvest about 8% lower and the cocoa price about 10% higher. That is a scenario, not a forecast.
 
-The details are in [Main results](#main-results). **Presentation:** the [slides (PDF)](docs/presentation/Freddo_in_a_Tornado.pdf), and [where each chart comes from](docs/presentation/).
+The details are in [Main results](#main-results). We presented the project as a 5-minute talk, *Freddo in a Tornado*; [where its numbers and charts come from](#where-the-presentations-numbers-come-from).
 
 ## Project stages
 
@@ -40,7 +40,7 @@ Every choice that shapes the data or the results is recorded, with its reasons, 
     ├── analysis_plan.md    the analysis design
     ├── decision_doc.md     every decision that shapes the data or the results, and why
     ├── team24_handout.pdf  one-page project handout (built by make_handout.py)
-    └── presentation/       the final slides (PDF and PowerPoint) and the scripts for their charts
+    └── presentation/       the scripts for the charts we made for our talk (the slides are not in the repo)
 ```
 
 **To reproduce:** create a Python environment with `pip install -r requirements.txt`, then run the notebooks in `analysis/` in order (00 → 08). All the data they need is in `data/`; the scripts in `src/` re-download it from the sources.
@@ -250,6 +250,8 @@ Source: ERA5 / ERA5-Land reanalysis via the Open-Meteo archive API (CC BY 4.0).
 | `cot_cocoa_monthly.csv` | Dropped November 2026 (an unfinished month). Checked that no position is negative or larger than open interest. |
 | `cocoa_production_annual.csv` | Checked that yield = production / area. Found Ghana's 2014–2016 figures repeated to the tonne (copied forward by FAO); kept, but flagged for the analysis. |
 
+The exchange rates (dataset 9) were added after cleaning, for the dollar check. They have no cleaned copy: [`06_fx_check`](analysis/06_fx_check.ipynb) reads `data/pre_processed/fx_monthly.csv` directly.
+
 ## 3. Analysis
 
 **Question:** how do weather and climate in Côte d'Ivoire and Ghana affect the price of cocoa, and how much of that reaches chocolate prices? The [analysis plan](docs/analysis_plan.md) explains the design; the notebooks in `analysis/` carry it out, each with its reasoning and results.
@@ -280,6 +282,7 @@ Every method used in the project, by stage. "Where" names the script or notebook
 | Chunked API requests | Asks for at most 10 years per call (the keyless API's limit) and joins the pieces | `fetch_price_indices.py` (BLS) |
 | Filtered query (Socrata SoQL) | Downloads only the cocoa contract (`$where` on contract code 073732) | `fetch_cot.py` (CFTC) |
 | Streaming filter of a bulk file | Reads a 545 MB zipped CSV in chunks and keeps only cocoa in two countries | `fetch_production.py` (FAOSTAT) |
+| Filter and pivot of a long table | Keeps the real, euro and rupee from a long table of 34 countries' rates, one column each | `fetch_fx.py` (Federal Reserve) |
 | HTML table and Excel parsing | Reads RONI from a web page and prices from the Pink Sheet workbook | `fetch_climate.py`, `load_prices.py` |
 | Temporal aggregation | Daily → monthly (mean, max, min, sum, day counts); weekly → monthly mean | weather, COT |
 | Degree days | Heating / cooling degree days, base 18.3 °C | `fetch_weather.py` |
@@ -411,7 +414,7 @@ Python 3.9 · pandas · NumPy · statsmodels · linearmodels · scikit-learn · 
 6. **2023/24 was a chain of extremes:** a very wet rainy season, a strong El Niño (ONI 2.0), then a dry, hot harvest season. The harvest fell ~25% and the real price nearly tripled. The harvest explains about half of that rise; our monthly weather measures explain very little of it. Funds were *cutting* their bets on higher prices during the steepest rise.
 7. **What is causal.** Because weather is exogenous, **extreme heat causally lowers the harvest** (−3.3% of combined production per 10 extra hot days, p = 0.023), and placebo tests with future weather all pass. Instrumental variables put the **harvest → price** effect at about +15.5% per 10% smaller harvest, the same direction and size as the association, but the instruments are weak (first-stage F ≈ 7, Anderson–Rubin p = 0.22), so that effect is *likely but not proven*. El Niño and heat shocks show no statistically clear price response (local projections).
 8. **The dollar matters too, but it does not explain the harvest effect.** Adding the dollar–euro exchange rate (Côte d'Ivoire's CFA franc is pegged to the euro) to the harvest → price regression keeps the harvest effect (**+15.6%** per 10% smaller harvest, p < 0.001; seasons 1999/00 to 2023/24, n = 22) and shows that a **10% stronger dollar** goes with a **~13% lower** real cocoa price (p = 0.02). R² rises from 0.42 to 0.58. See [`06_fx_check`](analysis/06_fx_check.ipynb).
-9. **In the raw data, extreme seasons have smaller harvests.** Against the season before, production falls **4%** in seasons with **extreme heat** (20+ days ≥ 35 °C) and **7%** in seasons with a **dry season** (rain ≥ 150 mm below normal), but rises 4% in El Niño seasons; the average season grows 3% (the long-run trend). So dry seasons end about **10% below** a typical season (p = 0.007; still about −12% with trend and rebound controls), and extreme-heat seasons about **7% below** (p = 0.08 on its own; the firm evidence for heat is the regression in result 7). El Niño seasons look typical. Very wet seasons are poor too, which is why a straight-line rain term finds no effect: extremes matter, averages don't. 2026/27 is shaping up as a strong El Niño (ONI 1.7 for April–October 2026, and 2.73 in October, the highest since records began in 1950; the previous record was 2.59 in December 2015), but its harvest is not published yet; past strong El Niño seasons went both ways (1997/98, 2015/16, 2023/24). They did bring heat (about 38 days ≥ 35 °C against 14 in an average season); if early 2027 is that hot, results 7 and 1 together put the harvest about 8% lower (95% CI −15% to −1%) and the real cocoa price about 10% higher. That is a scenario, not a forecast. See [`08_event_seasons`](analysis/08_event_seasons.ipynb).
+9. **In the raw data, extreme seasons have smaller harvests.** Compared with a typical season, production is about **10% lower** in seasons with a **dry season** (rain ≥ 150 mm below normal; p = 0.007, still about −12% with trend and rebound controls) and about **7% lower** in seasons with **extreme heat** (20+ days ≥ 35 °C; p = 0.08 on its own, so the firm evidence for heat is the regression in result 7). El Niño seasons look typical (+1%, p = 0.88). Against the season before, the same seasons change by −7%, −4% and +4%, while a typical season grows 3% (the long-run trend). El Niño can still matter, through the weather that follows: a higher index in October–December goes with more hot days in January–March (r = 0.45, p = 0.006) and a drier December–February (r = −0.39, p = 0.02), so a strong El Niño can hurt the harvest indirectly, through heat. Very wet seasons are poor too, which is why a straight-line rain term finds no effect: extremes matter, averages don't. 2026/27 is shaping up as a strong El Niño (ONI 1.7 for April–October 2026, and 2.73 in October, the highest since records began in 1950; the previous record was 2.59 in December 2015), but its harvest is not published yet; past strong El Niño seasons went both ways (1997/98, 2015/16, 2023/24). They did bring heat (about 38 days ≥ 35 °C against 14 in an average season); if early 2027 is that hot, results 7 and 1 together put the harvest about 8% lower (95% CI −15% to −1%) and the real cocoa price about 10% higher. That is a scenario, not a forecast. See [`08_event_seasons`](analysis/08_event_seasons.ipynb).
 10. **Weather does not forecast the season's price either.** Forecasting each season's real price change from earlier seasons only (test seasons 2001/02–2023/24), a weather regression misses by 19.0 percentage points on average against 16.3 for the average of past changes ("always predict the average", p = 0.18), even when given the whole season's weather in advance. Even the actual harvest helps only about 4%. With 20 test seasons a small gain cannot be ruled out. See [`07_season_forecast`](analysis/07_season_forecast.ipynb).
 
 ![Smaller harvests, higher prices](analysis/figures/02_harvest_price.png)
@@ -420,12 +423,12 @@ Python 3.9 · pandas · NumPy · statsmodels · linearmodels · scikit-learn · 
 
 ### Where the presentation's numbers come from
 
-Our talk, *Freddo in a Tornado* ([slides](docs/presentation/Freddo_in_a_Tornado.pdf)), uses only the results above. In the talk, Finding 1 is Link 1 (weather → harvest, slide 14), Finding 2 is Link 2 (harvest → price, slides 15–20) and Finding 3 is forecasting (slide 21). Each results slide and its source (slide numbers as in the PDF):
+Our talk, *Freddo in a Tornado* (DSS Project Labs 2026/27 showcase), uses only the results above. The slides are not in this repository; the scripts for the charts we made for them are in [`docs/presentation/`](docs/presentation/). In the talk, Finding 1 is Link 1 (weather → harvest, slide 14), Finding 2 is Link 2 (harvest → price, slides 15–20) and Finding 3 is forecasting (slide 21). Each results slide and its source (slide numbers as presented):
 
 | Slide | What it shows | Notebook | Result |
 |---|---|---|---|
 | 11 · 2023/24 cocoa season | Harvest −25.8% in Côte d'Ivoire, −21.0% in Ghana; production by season | [`01_describe`](analysis/01_describe.ipynb), [`04_case_study`](analysis/04_case_study.ipynb) | 6 |
-| 14 · Effects of heat, drought and El Niño | Production vs the season before: extreme heat −4%, dry season −7%, El Niño +4%, all seasons +3% | [`08_event_seasons`](analysis/08_event_seasons.ipynb) | 9 (and 7 for the causal heat effect) |
+| 14 · Effects of heat, drought and El Niño | Production in seasons with each event, with a typical season = 100: extreme heat −7%, dry season −10%, El Niño +1% | [`08_event_seasons`](analysis/08_event_seasons.ipynb) | 9 (and 7 for the causal heat effect) |
 | 19–20 · 13% | A 10% smaller harvest → real cocoa price about 13% higher; one dot per season | [`02_explain`](analysis/02_explain.ipynb) | 1 |
 | 21 · Lagged predictive power of weather | Forecast errors, next month and next season: the average of past changes vs a model with weather | [`03_predict`](analysis/03_predict.ipynb), [`07_season_forecast`](analysis/07_season_forecast.ipynb) | 4, 10 |
 | 23 · Chocolate prices | Cumulative change in PPI chocolate and CPI candy over 24 months after a 10% cocoa rise | [`02_explain`](analysis/02_explain.ipynb) | 5 |
